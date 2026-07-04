@@ -29,7 +29,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     index: "04",
-    title: "Garanție 6 luni",
+    title: "Garanție 12 luni",
     description:
       "Pleci cu certificat de garanție scris, pentru piesă și manoperă. Dacă apare ceva, revii și rezolvăm.",
     icon: "warranty",

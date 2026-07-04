@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Urban GSM Brașov — site de prezentare
 
-## Getting Started
+Landing page premium pentru service-ul GSM **Urban GSM Brașov** (Strada Jupiter 1, 500360, Brașov · 0770 195 816).
 
-First, run the development server:
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Framer Motion · Lenis. Complet static (SSG), fără backend.
+
+## Rulare
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # build de producție
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Unde editezi conținutul
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tot textul și prețurile stau în `content/` — nu trebuie să atingi componentele:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Fișier | Conține |
+| --- | --- |
+| `content/site.ts` | date firmă: telefon, adresă, program, statistici, linkuri nav |
+| `content/services.ts` | cele 8 servicii + prețuri „de la" + căi imagini |
+| `content/pricing.ts` | tabelele de prețuri pe branduri |
+| `content/reviews.ts` | recenzii (fictive — de înlocuit cu cele reale de pe Google) |
+| `content/faq.ts` | întrebările frecvente |
+| `content/process.ts` | cei 4 pași din secțiunea „Cum lucrăm" |
 
-## Learn More
+## De făcut înainte de lansare (TODO)
 
-To learn more about Next.js, take a look at the following resources:
+1. ~~**Video hero**~~ — ✅ generat pe Higgsfield (imagine Nano Banana 2 + animație Kling 3.0 pro, 8s, comprimat la 1,4 MB) și instalat la `public/videos/hero.mp4`, cu poster potrivit la `public/images/hero-poster.jpg`.
+2. **Fotografii reale** — înlocuiește imaginile din `public/images/services/` (păstrează aceleași nume de fișiere). Se regenerează placeholder-ele cu `node scripts/generate-placeholders.mjs`.
+3. **Recenzii reale** — `content/reviews.ts`.
+4. **Program de lucru** — confirmă orele cu clientul (`content/site.ts`).
+5. **Domeniul real** — schimbă `site.url` în `content/site.ts` (folosit de metadata + JSON-LD).
+6. **Coordonate GPS exacte** — `site.geo` e aproximativ.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structură
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/            layout (fonturi, SEO, JSON-LD), pagina, stiluri globale
+components/
+  sections/     Hero, TrustBar, Services, Process, Pricing, WhyUs, Reviews, Faq, Contact, Footer
+  ui/           Navbar, Counter, Reveal, Magnetic, SectionHeading, FloatingCallBar
+  providers/    Lenis + MotionConfig (prefers-reduced-motion respectat)
+content/        toate textele și prețurile
+scripts/        generator de imagini placeholder (sharp)
+```

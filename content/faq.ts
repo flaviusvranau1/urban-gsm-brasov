@@ -17,7 +17,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Ce garanție primesc?",
     answer:
-      "6 luni garanție scrisă, atât pentru piesa montată, cât și pentru manoperă. Dacă apare orice problemă legată de reparație, revii la noi și o rezolvăm fără costuri suplimentare.",
+      "12 luni garanție scrisă, atât pentru piesa montată, cât și pentru manoperă. Dacă apare orice problemă legată de reparație, revii la noi și o rezolvăm fără costuri suplimentare.",
   },
   {
     question: "Diagnosticul costă ceva?",

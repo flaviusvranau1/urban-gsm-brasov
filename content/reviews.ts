@@ -43,7 +43,7 @@ export const reviews: Review[] = [
   {
     name: "Cristina V.",
     device: "iPhone 14",
-    text: "Comunicare excelentă: mi-au explicat exact ce schimbă și de ce. Garanția pe 6 luni am primit-o în scris, nu doar „pe vorbe”.",
+    text: "Comunicare excelentă: mi-au explicat exact ce schimbă și de ce. Garanția pe 12 luni am primit-o în scris, nu doar „pe vorbe”.",
     rating: 5,
   },
   {
