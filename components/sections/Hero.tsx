@@ -76,12 +76,12 @@ export default function Hero() {
             <source src={withBase(media.video)} type="video/mp4" />
           </video>
         )}
-        {/* Lighter mid-gradient so the video scene stays visible; dark bottom for text. */}
-        <div className="absolute inset-0 bg-linear-to-b from-ink/70 via-ink/15 to-ink" />
+        {/* Dark top for text contrast, clear middle/bottom so the video scene stays visible. */}
+        <div className="absolute inset-0 bg-linear-to-b from-ink/85 via-ink/10 to-ink" />
       </div>
 
-      {/* Content anchored bottom-left, leaving the center of the frame to the video. */}
-      <div className="container-x relative flex flex-1 flex-col justify-end pb-24 pt-32 md:pb-28">
+      {/* Content anchored top-left, in the dark negative space of the footage. */}
+      <div className="container-x relative flex flex-1 flex-col justify-start pb-24 pt-28 md:pt-36">
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
