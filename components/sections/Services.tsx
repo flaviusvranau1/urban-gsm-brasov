@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 import { services } from "@/content/services";
 import { withBase } from "@/lib/paths";
 
@@ -21,7 +22,8 @@ export default function Services() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, i) => (
             <Reveal key={service.slug} delay={(i % 4) * 0.07} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white transition-all duration-500 hover:-translate-y-1.5 hover:border-ink/20 hover:shadow-[0_24px_48px_-16px_rgba(10,10,11,0.18)]">
+              <SpotlightCard className="h-full rounded-3xl">
+                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white transition-all duration-500 hover:-translate-y-1.5 hover:border-ink/20 hover:shadow-[0_24px_48px_-16px_rgba(10,10,11,0.18)]">
                 <div className="relative aspect-[4/3] overflow-hidden bg-ink">
                   <Image
                     src={withBase(service.image)}
@@ -48,7 +50,8 @@ export default function Services() {
                     />
                   </div>
                 </div>
-              </article>
+                </article>
+              </SpotlightCard>
             </Reveal>
           ))}
         </div>

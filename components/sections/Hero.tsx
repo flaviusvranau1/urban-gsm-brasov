@@ -78,6 +78,8 @@ export default function Hero() {
         )}
         {/* Dark top for text contrast, clear middle/bottom so the video scene stays visible. */}
         <div className="absolute inset-0 bg-linear-to-b from-ink/85 via-ink/10 to-ink" />
+        {/* Cinematic film grain over the footage. */}
+        <div className="grain pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
       </div>
 
       {/* Content anchored top-left, in the dark negative space of the footage. */}

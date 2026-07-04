@@ -9,9 +9,27 @@ import { scrollToId, scrollToTop } from "@/lib/scroll";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 32));
+
+  // Scrollspy: highlight the nav link of the section currently in view.
+  useEffect(() => {
+    const targets = navLinks
+      .map((link) => document.querySelector(link.href))
+      .filter((el): el is Element => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   // Lock page scroll while the mobile menu is open.
   useEffect(() => {
@@ -64,12 +82,17 @@ export default function Navbar() {
               <a
                 href={link.href}
                 onClick={(e) => handleAnchor(e, link.href)}
-                className="group relative text-sm text-white/70 transition-colors hover:text-paper"
+                aria-current={active === link.href ? "true" : undefined}
+                className={`group relative text-sm transition-colors hover:text-paper ${
+                  active === link.href ? "text-paper" : "text-white/70"
+                }`}
               >
                 {link.label}
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-volt transition-transform duration-300 group-hover:scale-x-100"
+                  className={`absolute -bottom-1 left-0 h-px w-full origin-left bg-volt transition-transform duration-300 group-hover:scale-x-100 ${
+                    active === link.href ? "scale-x-100" : "scale-x-0"
+                  }`}
                 />
               </a>
             </li>

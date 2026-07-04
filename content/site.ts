@@ -33,8 +33,8 @@ export const site = {
   ],
   // Used by the LocalBusiness JSON-LD schema.
   openingHoursSchema: ["Mo-Fr 09:00-19:00", "Sa 10:00-14:00"],
-  // TODO: replace with the real production domain before launch.
-  url: "https://urban-gsm-brasov.example.com",
+  // TODO: replace with the client's real domain at launch (currently the demo URL).
+  url: "https://flaviusvranau1.github.io/urban-gsm-brasov",
   mapsEmbedSrc:
     "https://www.google.com/maps?q=Strada+Jupiter+1,+500360,+Bra%C8%99ov&output=embed",
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Strada+Jupiter+1+500360+Bra%C8%99ov",
